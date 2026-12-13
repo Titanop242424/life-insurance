@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureLife · Life Insurance Made Simple</title>
+    <!-- Google Fonts for clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0b1b2f;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / nav */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: #1e4a6b;
+            font-size: 32px;
+        }
+
+        .logo span {
+            color: #1e4a6b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #0f6b9c;
+        }
+
+        .btn-outline {
+            border: 1.5px solid #1e4a6b;
+            background: transparent;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1e4a6b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #1e4a6b;
+            color: white;
+        }
+
+        /* adsterra top banner ad placeholder */
+        .ad-banner {
+            background: #e9eef3;
+            border-radius: 16px;
+            padding: 12px 16px;
+            text-align: center;
+            margin: 12px 0 24px 0;
+            font-size: 14px;
+            color: #4a5e6e;
+            border: 1px dashed #b6c8d9;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .ad-banner i {
+            font-size: 24px;
+            color: #67839c;
+        }
+
+        .ad-label {
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #67839c;
+        }
+
+        /* hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            padding: 32px 0 64px 0;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: #0b1b2f;
+            margin-bottom: 24px;
+        }
+
+        .hero-highlight {
+            color: #1e6b9c;
+            border-bottom: 4px solid #b6d6ee;
+            display: inline-block;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .btn-primary {
+            background: #1e4a6b;
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 8px 18px -6px rgba(30, 74, 107, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #0f3a54;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid #cbdae7;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1e4a6b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #1e4a6b;
+            background: #f0f6fc;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #4f6f8a;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .trust-badge i {
+            color: #3e8b5c;
+            margin-right: 6px;
+        }
+
+        .hero-visual {
+            background: linear-gradient(145deg, #d9e6f2, #c2d6e8);
+            border-radius: 40px;
+            padding: 32px 24px;
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .hero-visual .shield-icon {
+            font-size: 64px;
+            color: #1e4a6b;
+            margin-bottom: 16px;
+        }
+
+        .hero-visual h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0b1b2f;
+        }
+
+        .hero-visual p {
+            font-size: 15px;
+            color: #253d4e;
+            margin-bottom: 24px;
+        }
+
+        .plan-badge {
+            display: inline-block;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e4a6b;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+            align-self: flex-start;
+        }
+
+        /* features section */
+        .features {
+            padding: 64px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: #4f6f8a;
+            font-size: 18px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 36px 28px;
+            border-radius: 28px;
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e4edf5;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-icon {
+            background: #e1eef9;
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 28px;
+            color: #1e4a6b;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #3f5a70;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* adsterra mid section — two units side by side */
+        .ad-mid-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 56px 0;
+        }
+
+        .ad-mid-unit {
+            background: #e9eef3;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px dashed #b6c8d9;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #4a5e6e;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .ad-mid-unit i {
+            font-size: 40px;
+            color: #8199ad;
+        }
+
+        .ad-mid-unit .ad-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* testimonials / trust */
+        .testimonial-section {
+            background: #0b1b2f;
+            color: white;
+            border-radius: 48px;
+            padding: 56px 48px;
+            margin: 48px 0;
+        }
+
+        .testimonial-section h2 {
+            font-size: 32px;
+            margin-bottom: 32px;
+            font-weight: 600;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 28px;
+            border-radius: 28px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #d2e0ed;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #2c5779;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 18px;
+        }
+
+        .author-info span {
+            display: block;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .author-info small {
+            font-size: 13px;
+            color: #9bb5cc;
+        }
+
+        /* CTA final */
+        .final-cta {
+            text-align: center;
+            padding: 48px 0 64px;
+        }
+
+        .final-cta h2 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .final-cta p {
+            color: #4f6f8a;
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+
+        /* footer */
+        footer {
+            border-top: 1px solid #dae5ef;
+            padding: 36px 0 48px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+            color: #4f6f8a;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* bottom adsterra unit */
+        .ad-footer {
+            margin: 24px 0 12px;
+            padding: 16px;
+            background: #e9eef3;
+            border-radius: 16px;
+            border: 1px dashed #b6c8d9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #4a5e6e;
+            min-height: 90px;
+        }
+
+        /* responsive */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .hero-content h1 {
+                font-size: 42px;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .ad-mid-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .hero-content h1 {
+                font-size: 34px;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .testimonial-section {
+                padding: 36px 24px;
+            }
+            .final-cta h2 {
+                font-size: 30px;
+            }
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero-content h1 {
+                font-size: 30px;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>SecureLife</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">Plans</a>
+            <a href="#">Coverage</a>
+            <a href="#">Resources</a>
+            <a href="#">About</a>
+        </div>
+        <button class="btn-outline">Get a quote</button>
+    </nav>
+
+    <!-- Adsterra top banner (728x90 or responsive) -->
+    <div class="ad-banner">
+        <i class="fas fa-ad"></i>
+        <span class="ad-label">Advertisement</span>
+        <span>Adsterra 728x90 banner · Your ad here</span>
+    </div>
+
+    <!-- hero section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Life insurance that <span class="hero-highlight">protects</span> what matters most.</h1>
+            <p>Flexible coverage, affordable premiums, and a simple application. Secure your family’s future in minutes.</p>
+            <div class="cta-group">
+                <button class="btn-primary">Get my free quote <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
+                <button class="btn-secondary">Compare plans</button>
+            </div>
+            <div class="trust-badge">
+                <span><i class="fas fa-check-circle"></i> A+ rated carriers</span>
+                <span><i class="fas fa-check-circle"></i> No medical exam options</span>
+                <span><i class="fas fa-check-circle"></i> 30-day guarantee</span>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <i class="fas fa-shield-haltered shield-icon"></i>
+            <h3>Coverage from $12/mo</h3>
+            <p>Term life up to $2M. Instant decisions. No hidden fees.</p>
+            <div class="plan-badge"><i class="fas fa-star" style="color: #f5b342; margin-right: 6px;"></i> 4.9/5 from 8,200+ reviews</div>
+        </div>
+    </section>
+
+    <!-- features -->
+    <section class="features">
+        <div class="section-header">
+            <h2>Why families choose SecureLife</h2>
+            <p>Simple, transparent, and built around you.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Fast approval</h3>
+                <p>Apply online in 5 minutes. Get coverage decisions instantly — no waiting weeks.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                <h3>Affordable premiums</h3>
+                <p>Plans starting at $12/month. Customize coverage to fit your budget.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                <h3>No medical exam</h3>
+                <p>Skip the needles. Answer a few health questions and get covered.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adsterra mid section — two 300x250 units side by side -->
+    <div class="ad-mid-grid">
+        <div class="ad-mid-unit">
+            <i class="fas fa-ad"></i>
+            <span class="ad-label">Advertisement</span>
+            <span>Adsterra 300x250 · Mid unit 1</span>
+        </div>
+        <div class="ad-mid-unit">
+            <i class="fas fa-ad"></i>
+            <span class="ad-label">Advertisement</span>
+            <span>Adsterra 300x250 · Mid unit 2</span>
+        </div>
+    </div>
+
+    <!-- testimonials -->
+    <section class="testimonial-section">
+        <h2>Trusted by thousands of families</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p>"I got my policy in under 10 minutes. The process was incredibly smooth and the rates beat every other quote I received."</p>
+                <div class="testimonial-author">
+                    <div class="avatar">JD</div>
+                    <div class="author-info">
+                        <span>James Davidson</span>
+                        <small>Policyholder since 2023</small>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p>"After having my first child, I knew I needed life insurance. SecureLife made it simple and affordable — no pressure, just clarity."</p>
+                <div class="testimonial-author">
+                    <div class="avatar">MR</div>
+                    <div class="author-info">
+                        <span>Maria Rodriguez</span>
+                        <small>New parent, Texas</small>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p>"The no-medical-exam option was perfect for me. I was approved same day and the coverage is exactly what my family needed."</p>
+                <div class="testimonial-author">
+                    <div class="avatar">TW</div>
+                    <div class="author-info">
+                        <span>Thomas Wright</span>
+                        <small>Self-employed, Oregon</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- final CTA -->
+    <section class="final-cta">
+        <h2>Ready to protect your family?</h2>
+        <p>Get a free, no-obligation quote in minutes. No spam, no pressure.</p>
+        <button class="btn-primary" style="font-size: 18px; padding: 16px 48px;">Start my free quote <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
+    </section>
+
+    <!-- Adsterra footer / bottom banner (728x90) -->
+    <div class="ad-footer">
+        <i class="fas fa-ad" style="font-size: 28px;"></i>
+        <span class="ad-label">Advertisement</span>
+        <span>Adsterra 728x90 · Bottom banner unit</span>
+    </div>
+
+    <!-- footer -->
+    <footer>
+        <div>© 2025 SecureLife. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Licensing</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>
