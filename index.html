@@ -4,12 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SecureLife · Life Insurance Made Simple</title>
-    <!-- Google Fonts for clean typography -->
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 (free) for icons -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- ========================================== -->
+    <!-- ADSTERRA BACKGROUND & FLOATING SCRIPTS     -->
+    <!-- ========================================== -->
+    <!-- Popunder -->
+    <script data-cfasync="false" src="https://afders.org/1/99bc4688713d5f026edc0b40f0867b5c"></script>
+    
+    <!-- Social Bar -->
+    <script data-cfasync="false" src="https://bicea.org/14/381555b2b1598b3d51083275e9e3c0ef"></script>
+
     <style>
         * {
             margin: 0;
@@ -28,6 +39,39 @@
             max-width: 1280px;
             margin: 0 auto;
             padding: 0 24px;
+        }
+
+        /* Adjusting layout to fit side banners on large screens */
+        .page-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            max-width: 1700px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .main-content {
+            flex: 1;
+            max-width: 1280px;
+            min-width: 0; /* Prevents flex blowout */
+        }
+
+        /* Side Skyscraper Ads (160x600) */
+        .side-ad {
+            width: 160px;
+            flex-shrink: 0;
+            margin-top: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .side-ad .ad-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-bottom: 8px;
         }
 
         /* header / nav */
@@ -91,34 +135,24 @@
             color: white;
         }
 
-        /* adsterra top banner ad placeholder */
-        .ad-banner {
-            background: #e9eef3;
-            border-radius: 16px;
-            padding: 12px 16px;
-            text-align: center;
-            margin: 12px 0 24px 0;
-            font-size: 14px;
-            color: #4a5e6e;
-            border: 1px dashed #b6c8d9;
-            min-height: 90px;
+        /* Adsterra 728x90 Top */
+        .ad-top-wrapper {
             display: flex;
-            align-items: center;
-            justify-content: center;
             flex-direction: column;
-            gap: 6px;
+            align-items: center;
+            margin: 10px 0 24px 0;
+            background: #eef2f6;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
         }
-
-        .ad-banner i {
-            font-size: 24px;
-            color: #67839c;
-        }
-
-        .ad-label {
-            font-size: 11px;
-            letter-spacing: 0.5px;
+        
+        .ad-top-wrapper .ad-label {
+            font-size: 10px;
+            color: #64748b;
+            margin-bottom: 4px;
             text-transform: uppercase;
-            color: #67839c;
+            letter-spacing: 1px;
         }
 
         /* hero */
@@ -170,6 +204,9 @@
             cursor: pointer;
             transition: background 0.2s;
             box-shadow: 0 8px 18px -6px rgba(30, 74, 107, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
         }
 
         .btn-primary:hover {
@@ -185,6 +222,9 @@
             color: #1e4a6b;
             cursor: pointer;
             transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
         }
 
         .btn-secondary:hover {
@@ -199,6 +239,7 @@
             color: #4f6f8a;
             font-size: 14px;
             font-weight: 500;
+            flex-wrap: wrap;
         }
 
         .trust-badge i {
@@ -316,38 +357,70 @@
             line-height: 1.6;
         }
 
-        /* adsterra mid section — two units side by side */
+        /* Adsterra Native Banner */
+        .native-ad-wrapper {
+            margin: 40px 0;
+            width: 100%;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .native-ad-wrapper .ad-label {
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        /* Adsterra 468x60 */
+        .ad-468-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 32px 0;
+            background: #eef2f6;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .ad-468-wrapper .ad-label {
+            font-size: 10px;
+            color: #64748b;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Adsterra Mid Grid 300x250 & 160x300 */
         .ad-mid-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
             gap: 24px;
             margin: 56px 0;
-        }
-
-        .ad-mid-unit {
-            background: #e9eef3;
+            background: #eef2f6;
+            padding: 24px;
             border-radius: 20px;
-            padding: 20px;
-            border: 1px dashed #b6c8d9;
-            min-height: 250px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .ad-mid-box {
             display: flex;
-            align-items: center;
-            justify-content: center;
             flex-direction: column;
-            color: #4a5e6e;
-            text-align: center;
-            gap: 10px;
+            align-items: center;
         }
 
-        .ad-mid-unit i {
-            font-size: 40px;
-            color: #8199ad;
-        }
-
-        .ad-mid-unit .ad-label {
-            font-size: 12px;
+        .ad-mid-box .ad-label {
+            font-size: 10px;
+            color: #64748b;
+            margin-bottom: 8px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
         }
 
         /* testimonials / trust */
@@ -436,6 +509,13 @@
             margin-bottom: 32px;
         }
 
+        /* Smartlink Section */
+        .smartlink-box {
+            text-align: center;
+            margin: 32px auto;
+            max-width: 600px;
+        }
+
         /* footer */
         footer {
             border-top: 1px solid #dae5ef;
@@ -458,22 +538,47 @@
             color: inherit;
         }
 
-        /* bottom adsterra unit */
+        /* Adsterra Bottom 728x90 */
         .ad-footer {
-            margin: 24px 0 12px;
-            padding: 16px;
-            background: #e9eef3;
-            border-radius: 16px;
-            border: 1px dashed #b6c8d9;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
-            color: #4a5e6e;
-            min-height: 90px;
+            margin: 24px 0;
+            background: #eef2f6;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .ad-footer .ad-label {
+            font-size: 10px;
+            color: #64748b;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Adsterra 320x50 Mobile Sticky */
+        .ad-mobile-sticky {
+            display: none; /* Hidden on desktop */
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #f8fafc;
+            z-index: 999;
+            text-align: center;
+            padding: 5px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
         }
 
         /* responsive */
+        @media (max-width: 1200px) {
+            .side-ad {
+                display: none; /* Hide side banners on smaller screens */
+            }
+        }
+
         @media (max-width: 992px) {
             .hero {
                 grid-template-columns: 1fr;
@@ -487,9 +592,6 @@
             }
             .testimonial-grid {
                 grid-template-columns: 1fr 1fr;
-            }
-            .ad-mid-grid {
-                grid-template-columns: 1fr;
             }
         }
 
@@ -521,6 +623,18 @@
                 flex-direction: column;
                 align-items: flex-start;
             }
+            /* Mobile sticky ad */
+            .ad-mobile-sticky {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            body {
+                padding-bottom: 60px; /* Space for sticky ad */
+            }
+            .ad-mid-grid {
+                flex-direction: column;
+            }
         }
 
         @media (max-width: 480px) {
@@ -532,159 +646,271 @@
             }
             .btn-primary, .btn-secondary {
                 width: 100%;
-                text-align: center;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- navigation -->
-    <nav class="navbar">
-        <div class="logo">
-            <i class="fas fa-shield-alt"></i>
-            <span>SecureLife</span>
-        </div>
-        <div class="nav-links">
-            <a href="#">Plans</a>
-            <a href="#">Coverage</a>
-            <a href="#">Resources</a>
-            <a href="#">About</a>
-        </div>
-        <button class="btn-outline">Get a quote</button>
-    </nav>
-
-    <!-- Adsterra top banner (728x90 or responsive) -->
-    <div class="ad-banner">
-        <i class="fas fa-ad"></i>
-        <span class="ad-label">Advertisement</span>
-        <span>Adsterra 728x90 banner · Your ad here</span>
+<!-- Page Wrapper for Side Ads (160x600) -->
+<div class="page-wrapper">
+    
+    <!-- Left Side 160x600 Ad -->
+    <div class="side-ad">
+        <div class="ad-label">Advertisement</div>
+        <script>
+          atOptions = {
+            'key' : '9c43349f446f37e79017e14f4d632677',
+            'format' : 'iframe',
+            'height' : 600,
+            'width' : 160,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/9c43349f446f37e79017e14f4d632677"></script>
     </div>
 
-    <!-- hero section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Life insurance that <span class="hero-highlight">protects</span> what matters most.</h1>
-            <p>Flexible coverage, affordable premiums, and a simple application. Secure your family’s future in minutes.</p>
-            <div class="cta-group">
-                <button class="btn-primary">Get my free quote <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
-                <button class="btn-secondary">Compare plans</button>
-            </div>
-            <div class="trust-badge">
-                <span><i class="fas fa-check-circle"></i> A+ rated carriers</span>
-                <span><i class="fas fa-check-circle"></i> No medical exam options</span>
-                <span><i class="fas fa-check-circle"></i> 30-day guarantee</span>
-            </div>
-        </div>
-        <div class="hero-visual">
-            <i class="fas fa-shield-haltered shield-icon"></i>
-            <h3>Coverage from $12/mo</h3>
-            <p>Term life up to $2M. Instant decisions. No hidden fees.</p>
-            <div class="plan-badge"><i class="fas fa-star" style="color: #f5b342; margin-right: 6px;"></i> 4.9/5 from 8,200+ reviews</div>
-        </div>
-    </section>
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="container">
+            <!-- navigation -->
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>SecureLife</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#">Plans</a>
+                    <a href="#">Coverage</a>
+                    <a href="#">Resources</a>
+                    <a href="#">About</a>
+                </div>
+                <button class="btn-outline">Get a quote</button>
+            </nav>
 
-    <!-- features -->
-    <section class="features">
-        <div class="section-header">
-            <h2>Why families choose SecureLife</h2>
-            <p>Simple, transparent, and built around you.</p>
-        </div>
-        <div class="feature-grid">
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
-                <h3>Fast approval</h3>
-                <p>Apply online in 5 minutes. Get coverage decisions instantly — no waiting weeks.</p>
+            <!-- Adsterra 728x90 Top Banner -->
+            <div class="ad-top-wrapper">
+                <span class="ad-label">Advertisement</span>
+                <script>
+                  atOptions = {
+                    'key' : 'f4b222f0025d911896c4023e882806b9',
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://bicea.org/22/f4b222f0025d911896c4023e882806b9"></script>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
-                <h3>Affordable premiums</h3>
-                <p>Plans starting at $12/month. Customize coverage to fit your budget.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fas fa-user-md"></i></div>
-                <h3>No medical exam</h3>
-                <p>Skip the needles. Answer a few health questions and get covered.</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- Adsterra mid section — two 300x250 units side by side -->
-    <div class="ad-mid-grid">
-        <div class="ad-mid-unit">
-            <i class="fas fa-ad"></i>
-            <span class="ad-label">Advertisement</span>
-            <span>Adsterra 300x250 · Mid unit 1</span>
-        </div>
-        <div class="ad-mid-unit">
-            <i class="fas fa-ad"></i>
-            <span class="ad-label">Advertisement</span>
-            <span>Adsterra 300x250 · Mid unit 2</span>
+            <!-- hero section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Life insurance that <span class="hero-highlight">protects</span> what matters most.</h1>
+                    <p>Flexible coverage, affordable premiums, and a simple application. Secure your family’s future in minutes.</p>
+                    <div class="cta-group">
+                        <!-- Smartlink applied to primary CTA -->
+                        <a href="https://arwf.org/4/b77e884a60c6effc67f96f17a47241cc" target="_blank" class="btn-primary">Get my free quote <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+                        <button class="btn-secondary">Compare plans</button>
+                    </div>
+                    <div class="trust-badge">
+                        <span><i class="fas fa-check-circle"></i> A+ rated carriers</span>
+                        <span><i class="fas fa-check-circle"></i> No medical exam options</span>
+                        <span><i class="fas fa-check-circle"></i> 30-day guarantee</span>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <i class="fas fa-shield-haltered shield-icon"></i>
+                    <h3>Coverage from $12/mo</h3>
+                    <p>Term life up to $2M. Instant decisions. No hidden fees.</p>
+                    <div class="plan-badge"><i class="fas fa-star" style="color: #f5b342; margin-right: 6px;"></i> 4.9/5 from 8,200+ reviews</div>
+                </div>
+            </section>
+
+            <!-- features -->
+            <section class="features">
+                <div class="section-header">
+                    <h2>Why families choose SecureLife</h2>
+                    <p>Simple, transparent, and built around you.</p>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Fast approval</h3>
+                        <p>Apply online in 5 minutes. Get coverage decisions instantly — no waiting weeks.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                        <h3>Affordable premiums</h3>
+                        <p>Plans starting at $12/month. Customize coverage to fit your budget.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                        <h3>No medical exam</h3>
+                        <p>Skip the needles. Answer a few health questions and get covered.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Adsterra 468x60 Banner -->
+            <div class="ad-468-wrapper">
+                <span class="ad-label">Advertisement</span>
+                <script>
+                  atOptions = {
+                    'key' : 'e7f50f26eb3e82f4e7dca16ff1b6de5f',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://bicea.org/22/e7f50f26eb3e82f4e7dca16ff1b6de5f"></script>
+            </div>
+
+            <!-- Adsterra Native Banner -->
+            <div class="native-ad-wrapper">
+                <span class="ad-label">Sponsored</span>
+                <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/d33b70b5bfb03371aefda1ae65a7b4e4"></script>
+                <div id="container-d33b70b5bfb03371aefda1ae65a7b4e4" style="width: 100%;"></div>
+            </div>
+
+            <!-- Adsterra Mid Section: 300x250 and 160x300 -->
+            <div class="ad-mid-grid">
+                <!-- 300x250 -->
+                <div class="ad-mid-box">
+                    <span class="ad-label">Advertisement</span>
+                    <script>
+                      atOptions = {
+                        'key' : '03b665ddea78479a4302129906d175ce',
+                        'format' : 'iframe',
+                        'height' : 250,
+                        'width' : 300,
+                        'params' : {}
+                      };
+                    </script>
+                    <script data-cfasync="false" src="https://bicea.org/22/03b665ddea78479a4302129906d175ce"></script>
+                </div>
+                
+                <!-- 160x300 -->
+                <div class="ad-mid-box">
+                    <span class="ad-label">Advertisement</span>
+                    <script>
+                      atOptions = {
+                        'key' : 'fd5d0c8b2050b2ee31b8421cfd07ad83',
+                        'format' : 'iframe',
+                        'height' : 300,
+                        'width' : 160,
+                        'params' : {}
+                      };
+                    </script>
+                    <script data-cfasync="false" src="https://bicea.org/22/fd5d0c8b2050b2ee31b8421cfd07ad83"></script>
+                </div>
+            </div>
+
+            <!-- testimonials -->
+            <section class="testimonial-section">
+                <h2>Trusted by thousands of families</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p>"I got my policy in under 10 minutes. The process was incredibly smooth and the rates beat every other quote I received."</p>
+                        <div class="testimonial-author">
+                            <div class="avatar">JD</div>
+                            <div class="author-info">
+                                <span>James Davidson</span>
+                                <small>Policyholder since 2023</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"After having my first child, I knew I needed life insurance. SecureLife made it simple and affordable — no pressure, just clarity."</p>
+                        <div class="testimonial-author">
+                            <div class="avatar">MR</div>
+                            <div class="author-info">
+                                <span>Maria Rodriguez</span>
+                                <small>New parent, Texas</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"The no-medical-exam option was perfect for me. I was approved same day and the coverage is exactly what my family needed."</p>
+                        <div class="testimonial-author">
+                            <div class="avatar">TW</div>
+                            <div class="author-info">
+                                <span>Thomas Wright</span>
+                                <small>Self-employed, Oregon</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- final CTA & Smartlink -->
+            <section class="final-cta">
+                <h2>Ready to protect your family?</h2>
+                <p>Get a free, no-obligation quote in minutes. No spam, no pressure.</p>
+                <div class="smartlink-box">
+                    <!-- Smartlink applied to final CTA -->
+                    <a href="https://arwf.org/4/b77e884a60c6effc67f96f17a47241cc" target="_blank" class="btn-primary" style="font-size: 18px; padding: 16px 48px;">Start my free quote <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+                </div>
+            </section>
+
+            <!-- Adsterra 728x90 Bottom Banner -->
+            <div class="ad-footer">
+                <span class="ad-label">Advertisement</span>
+                <script>
+                  atOptions = {
+                    'key' : 'f4b222f0025d911896c4023e882806b9',
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://bicea.org/22/f4b222f0025d911896c4023e882806b9"></script>
+            </div>
+
+            <!-- footer -->
+            <footer>
+                <div>© 2025 SecureLife. All rights reserved.</div>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Licensing</a>
+                    <a href="#">Contact</a>
+                </div>
+            </footer>
         </div>
     </div>
 
-    <!-- testimonials -->
-    <section class="testimonial-section">
-        <h2>Trusted by thousands of families</h2>
-        <div class="testimonial-grid">
-            <div class="testimonial-card">
-                <p>"I got my policy in under 10 minutes. The process was incredibly smooth and the rates beat every other quote I received."</p>
-                <div class="testimonial-author">
-                    <div class="avatar">JD</div>
-                    <div class="author-info">
-                        <span>James Davidson</span>
-                        <small>Policyholder since 2023</small>
-                    </div>
-                </div>
-            </div>
-            <div class="testimonial-card">
-                <p>"After having my first child, I knew I needed life insurance. SecureLife made it simple and affordable — no pressure, just clarity."</p>
-                <div class="testimonial-author">
-                    <div class="avatar">MR</div>
-                    <div class="author-info">
-                        <span>Maria Rodriguez</span>
-                        <small>New parent, Texas</small>
-                    </div>
-                </div>
-            </div>
-            <div class="testimonial-card">
-                <p>"The no-medical-exam option was perfect for me. I was approved same day and the coverage is exactly what my family needed."</p>
-                <div class="testimonial-author">
-                    <div class="avatar">TW</div>
-                    <div class="author-info">
-                        <span>Thomas Wright</span>
-                        <small>Self-employed, Oregon</small>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- final CTA -->
-    <section class="final-cta">
-        <h2>Ready to protect your family?</h2>
-        <p>Get a free, no-obligation quote in minutes. No spam, no pressure.</p>
-        <button class="btn-primary" style="font-size: 18px; padding: 16px 48px;">Start my free quote <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
-    </section>
-
-    <!-- Adsterra footer / bottom banner (728x90) -->
-    <div class="ad-footer">
-        <i class="fas fa-ad" style="font-size: 28px;"></i>
-        <span class="ad-label">Advertisement</span>
-        <span>Adsterra 728x90 · Bottom banner unit</span>
+    <!-- Right Side 160x600 Ad -->
+    <div class="side-ad">
+        <div class="ad-label">Advertisement</div>
+        <script>
+          atOptions = {
+            'key' : '9c43349f446f37e79017e14f4d632677',
+            'format' : 'iframe',
+            'height' : 600,
+            'width' : 160,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/9c43349f446f37e79017e14f4d632677"></script>
     </div>
 
-    <!-- footer -->
-    <footer>
-        <div>© 2025 SecureLife. All rights reserved.</div>
-        <div class="footer-links">
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-            <a href="#">Licensing</a>
-            <a href="#">Contact</a>
-        </div>
-    </footer>
+</div>
+
+<!-- Adsterra 320x50 Mobile Sticky Banner -->
+<div class="ad-mobile-sticky">
+    <script>
+      atOptions = {
+        'key' : '55bb6cc520008ae9348dbc54c5af65c2',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/55bb6cc520008ae9348dbc54c5af65c2"></script>
 </div>
 
 </body>
